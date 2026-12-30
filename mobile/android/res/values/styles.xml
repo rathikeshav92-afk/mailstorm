@@ -1,0 +1,8 @@
+<resources>
+  <color name="deep">#131f58</color>
+  <style name="App" parent="@android:style/Theme.Material.NoActionBar">
+    <item name="android:windowBackground">@color/deep</item>
+    <item name="android:statusBarColor">@android:color/transparent</item>
+    <item name="android:navigationBarColor">@color/deep</item>
+  </style>
+</resources>

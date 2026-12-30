@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:">
+<title>Mailstorm</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<header class="bar">
+  <strong class="mark">Mailstorm</strong>
+  <span id="demo" hidden>Demo, not real mail</span>
+  <button id="rescan" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5v5h-5M19.400 9.600A8 8 0 1 0 20 13.500"/></svg><span>Scan</span></button>
+  <div id="switch" hidden>
+    <button id="who" aria-haspopup="true" aria-expanded="false" aria-controls="inboxes"><span></span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5L6 6l4.5-4.5"/></svg></button>
+    <div id="inboxes" hidden></div>
+  </div>
+</header>
+<nav aria-label="Sections" id="dock">
+  <i id="navmark"></i>
+  <button data-view="storm" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M5.5 9.7h14M8.500 14.400h8M11 19h3"/></svg>Storm</button>
+  <button data-view="review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.500h18v13H3zM3.500 6l8.500 7 8.500-7"/></svg>Review</button>
+  <button data-view="tags"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 4h8.200l8.800 8.800-7.700 7.700L3.500 11.700z"/><circle cx="8" cy="8.400" r="1.300"/></svg>Tags</button>
+  <button data-view="history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.500v5h5M4.600 9.300A8.200 8.200 0 1 1 3.800 13M12 8v4.500l3 2"/></svg>History</button>
+  <button data-view="rules"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="2.700"/><circle cx="9" cy="17" r="2.700"/></svg>Rules</button>
+</nav>
+<main>
+  <section id="storm" class="view">
+    <h1 id="headline"></h1>
+    <p id="detail"></p>
+    <div id="progress" hidden>
+      <div class="track" role="progressbar" aria-label="Emails scanned" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+      <b class="pct"></b>
+      <span class="seen"></span>
+    </div>
+    <div id="actions"></div>
+  </section>
+  <svg id="leaders" aria-hidden="true"></svg>
+  <div id="bands"></div>
+  <section id="review" class="view sheet left" hidden aria-label="Review"></section>
+  <section id="tags" class="view sheet right" hidden aria-label="Tags"></section>
+  <section id="history" class="view sheet right" hidden aria-label="History"></section>
+  <section id="rules" class="view sheet right" hidden aria-label="Rules"></section>
+  <section id="setup" class="view sheet left" hidden aria-label="Connect Gmail"></section>
+</main>
+<div id="toast" role="alert" hidden></div>
+<div id="live" role="status" aria-live="polite"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

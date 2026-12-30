@@ -1,0 +1,59 @@
+{
+  "name": "mailstorm",
+  "productName": "Mailstorm",
+  "version": "1.9.0",
+  "description": "Sorts your Gmail and moves clutter to Trash every day",
+  "author": "Keshav Rathi",
+  "private": true,
+  "type": "module",
+  "main": "main/index.js",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "start": "npm run build && electron .",
+    "demo": "npm run build && electron . --demo",
+    "test": "node --test test/*.test.js",
+    "phone": "npm run build && node scripts/apk.js",
+    "dist": "npm run build && electron-builder --win"
+  },
+  "build": {
+    "appId": "local.mailstorm.app",
+    "files": [
+      "main/**",
+      "dist-ui/**",
+      "assets/**",
+      "package.json",
+      {
+        "from": "mobile/android/assets",
+        "to": ".",
+        "filter": [
+          "key.json"
+        ]
+      }
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "artifactName": "Mailstorm.${ext}",
+      "shortcutName": "Mailstorm",
+      "uninstallDisplayName": "Mailstorm"
+    }
+  },
+  "devDependencies": {
+    "@fontsource-variable/anybody": "^6.0.1",
+    "@fontsource-variable/hanken-grotesk": "^6.0.1",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "gsap": "^3.15.1",
+    "three": "^0.188.0"
+  }
+}

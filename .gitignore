@@ -1,0 +1,11 @@
+node_modules/
+release/
+dist-ui/
+mobile/android/assets/
+mobile/android/out/
+*.apk
+*.keystore
+*.jks
+key.json
+client_secret*.json
+*.dat

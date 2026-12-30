@@ -1,0 +1,35 @@
+// Drives the real app in demo mode and saves screenshots. Run with: npx electron scripts/shots.js <folder>
+import { app, BrowserWindow } from 'electron';
+import fs from 'node:fs';
+import path from 'node:path';
+const out = path.resolve(process.argv.at(-1));
+fs.mkdirSync(out, { recursive: true });
+process.env.MAILSTORM_DATA = path.join(out, 'data');
+const wait = ms => new Promise(r => setTimeout(r, ms));
+setTimeout(() => { console.log('TIMEOUT'); app.exit(1); }, 75000);
+await import('../main/index.js');
+app.whenReady().then(async () => {
+await wait(2500);
+const w = BrowserWindow.getAllWindows()[0], wc = w.webContents;
+wc.on('console-message', e => console.log('console:', e.message));
+const js = c => wc.executeJavaScript(c, true);
+const shot = async n => fs.writeFileSync(path.join(out, n + '.png'), (await wc.capturePage()).toPNG());
+const click = t => js(`(()=>{const b=[...document.querySelectorAll('button')].find(b=>b.offsetParent&&b.textContent.trim().startsWith(${JSON.stringify(t)})); if(!b) return 'MISSING ${t}'; b.click(); return 'ok'})()`).then(r => console.log(t, r));
+wc.reload(); await wait(3500);
+await shot('1-welcome');
+await click('Connect Gmail'); await wait(2200); await shot('2-setup'); await js(`document.querySelector('#dock button').click()`); await wait(1800);
+await click('Try the demo'); await wait(2500);
+await js(`document.querySelector('#who').click()`); await wait(900); await shot('2b-switch'); await js(`document.querySelector('#who').click()`);
+await click('Scan inbox'); await wait(2000); await shot('3-scan'); await wait(4300); await shot('4-ready');
+await js(`document.querySelector('[data-view=review]').click()`); await wait(330); await shot('5a'); await wait(130); await shot('5-transition'); await wait(1900); await shot('6-review');
+await js(`document.querySelector('[data-view=history]').click()`); await wait(2200); await shot('11-history');
+await js(`document.querySelector('[data-view=rules]').click()`); await wait(2200); await shot('7-rules');
+console.log('fps', await js(`new Promise(r=>{document.querySelectorAll('#dock button')[0].click();let n=0,t=performance.now(),l=t,worst=0;const f=()=>{const x=performance.now();worst=Math.max(worst,x-l);l=x;n++;x-t<1500?requestAnimationFrame(f):r(Math.round(n/1.5)+' during a transition, slowest frame '+Math.round(worst)+' ms')};f()})`));
+await wait(1300); await click('Move'); await wait(8000); await shot('10-clean');
+await js(`document.querySelector('#who').click()`); await wait(300); await click('work@demo.example'); await wait(1800); await shot('12-work');
+await click('Scan inbox'); await wait(6000); w.setSize(1040, 680); await wait(900); await shot('13-small');
+await js(`window.mailstorm.call('select', null)`); await wait(1500); await click('Scan inbox'); await wait(6500);
+console.log(await js(`document.querySelector('#headline').ariaLabel + ' / ' + document.querySelector('#who').textContent`));
+console.log(await js(`window.mailstorm.call('state').then(s=>JSON.stringify({auto:s.settings.auto,hist:s.history,err:s.lastError}))`));
+app.exit();
+}).catch(e => { console.log(e); app.exit(1); });

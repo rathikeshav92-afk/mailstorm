@@ -1,0 +1,31 @@
+// Drives the real app in demo mode and saves screenshots. Run with: npx electron scripts/shots.js <folder>
+import { app, BrowserWindow } from 'electron';
+import fs from 'node:fs';
+import path from 'node:path';
+const out = path.resolve(process.argv.at(-1));
+fs.mkdirSync(out, { recursive: true });
+process.env.MAILSTORM_DATA = path.join(out, 'data');
+const wait = ms => new Promise(r => setTimeout(r, ms));
+setTimeout(() => { console.log('TIMEOUT'); app.exit(1); }, 75000);
+await import('../main/index.js');
+app.whenReady().then(async () => {
+await wait(2500);
+const w = BrowserWindow.getAllWindows()[0], wc = w.webContents;
+wc.on('console-message', e => console.log('console:', e.message));
+const js = c => wc.executeJavaScript(c, true);
+const shot = async n => fs.writeFileSync(path.join(out, n + '.png'), (await wc.capturePage()).toPNG());
+const click = t => js(`(()=>{const b=[...document.querySelectorAll('button')].find(b=>b.offsetParent&&b.textContent.trim().startsWith(${JSON.stringify(t)})); if(!b) return 'MISSING ${t}'; b.click(); return 'ok'})()`).then(r => console.log(t, r));
+wc.reload(); await wait(3500);
+await shot('1-welcome');
+await click('Try the demo'); await wait(2500);
+const type = (id, v) => js(`(()=>{const i=document.querySelector('${id}');i.value=${JSON.stringify(v)};i.dispatchEvent(new Event('input'))})()`);
+await js(`document.querySelector('[data-view=tags]').click()`); await wait(2200);
+await type('#tagname', 'Inbox'); await type('#tagterms', 'bank'); await click('Create tag'); await wait(500); console.log('reserved:', await js(`document.querySelector('#toast').textContent`));
+await type('#tagname', 'Bank'); await type('#tagterms', 'HDFC, statement'); await click('Create tag'); await wait(1500); console.log(await js(`document.querySelector('#toast').textContent`));
+await type('#tagname', 'Travel'); await type('#tagterms', 'irctc, goa'); await click('Create tag'); await wait(1500); await shot('t1-tags');
+await js(`document.querySelector('[data-view=storm]').click()`); await wait(1800); await click('Scan inbox'); await wait(6000);
+console.log(await js(`document.querySelector('#headline').ariaLabel`));
+await js(`document.querySelector('[data-view=tags]').click()`); await wait(2000); w.setSize(1040, 680); await wait(700); await click('Edit'); await wait(300); await shot('t2-edit');
+await click('Remove'); await wait(800); console.log(await js(`document.querySelector('#toast').textContent + ' left ' + document.querySelectorAll('#tags .row').length`));
+app.exit();
+}).catch(e => { console.log(e); app.exit(1); });
