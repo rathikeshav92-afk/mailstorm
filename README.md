@@ -9,7 +9,7 @@
   <a href="https://rathikeshav92-afk.github.io/mailstorm/privacy.html">Privacy policy</a>
 </p>
 
-![Mailstorm after a scan: 462 emails can go, sorted into promotions, food orders, shopping orders, OTP codes, reminders, spam and older mail](docs/screenshots/result.jpg)
+[![Mailstorm scanning a made-up inbox: emails gather into a tornado, sort into seven kinds, and 462 of them move to Trash](docs/screenshots/storm.webp)](https://rathikeshav92-afk.github.io/mailstorm/)
 
 Sale offers, food receipts, old OTP codes and reminders pile up until the mail you need is hard to find. Mailstorm scans your Gmail, sorts the clutter by kind, and shows you what can go. You check it, press one button, and it moves to Trash. After that, Mailstorm can do it for you every day.
 
@@ -17,7 +17,7 @@ Sale offers, food receipts, old OTP codes and reminders pile up until the mail y
 
 ## What it does
 
-- **Sorts mail into seven kinds:** promotions, food orders, shopping orders, OTP codes, reminders, spam and older mail. Older mail means anything you received more than 90 days ago, and you can change or switch off that limit.
+- **Sorts mail into seven kinds:** promotions, food orders, shopping orders, OTP codes, reminders, spam and older mail. Older mail means anything you received more than 90 days ago. You can change or switch off that limit.
 - **Shows you first.** You review the first cleanup before anything moves, and can keep any single email or whole group.
 - **Cleans every day,** once you turn it on.
 - **Can be undone.** Cleanups go to Gmail's Trash, and History can bring them back for 29 days.
