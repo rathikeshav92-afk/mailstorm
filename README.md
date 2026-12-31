@@ -28,7 +28,7 @@ In Tags, name a tag and give it one or more terms. Every received email containi
 3. Google may warn that it has not verified Mailstorm. Choose **Advanced**, then **Go to Mailstorm**, if you trust it.
 4. Tick the Gmail box and press **Continue**.
 
-Mailstorm asks for one permission: to read, label and trash your mail. Your mail and sign-in stay on your device, and Mailstorm has no server. You can remove its access at any time in your [Google Account](https://myaccount.google.com/connections). Until Google verifies the app, at most 100 people in total can connect.
+Mailstorm asks for one permission: to read, label and trash your mail. See the [privacy policy](https://rathikeshav92-afk.github.io/mailstorm/privacy.html). Your mail and sign-in stay on your device, and Mailstorm has no server. You can remove its access at any time in your [Google Account](https://myaccount.google.com/connections). Until Google verifies the app, at most 100 people in total can connect.
 
 ## Good to know
 
