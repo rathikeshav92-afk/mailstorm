@@ -1,7 +1,7 @@
 {
   "name": "mailstorm",
   "productName": "Mailstorm",
-  "version": "1.9.0",
+  "version": "1.9.1",
   "description": "Sorts your Gmail and moves clutter to Trash every day",
   "author": "Keshav Rathi",
   "private": true,
@@ -30,6 +30,13 @@
         ]
       }
     ],
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true
+    },
     "directories": {
       "output": "release"
     },

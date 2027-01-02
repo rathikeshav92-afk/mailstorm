@@ -92,7 +92,7 @@ function setMode(m) {
   if (m !== 'ready') hideBands();
   if (m === 'welcome') {
     scene.calm();
-    say('Calm the storm in your inbox.', 'Mailstorm sorts your Gmail, then sweeps promotions, spam, old codes and order mail into Trash every day.', button('Connect Gmail', connect), button('Try the demo', quiet(() => call('demo', true)), 'plain'));
+    say('Calm the storm in your inbox.', 'Mailstorm sorts your Gmail, then sweeps promotions, spam, old codes and order mail into Trash every day.', button('Connect Gmail', connect), button('Try the demo', quiet(() => call('demo', true)), 'plain'), button('Privacy policy', quiet(() => call('privacy')), 'plain'));
   } else if (m === 'idle') {
     scene.calm();
     say(state.demo ? 'See what a storm looks like.' : 'Ready when you are.', state.demo ? 'This is a made-up inbox. No real mail is connected or changed.' : 'A scan never moves mail. You see everything before it goes.', button('Scan inbox', scan));
@@ -379,7 +379,7 @@ function renderRules() {
       el('h3', { textContent: 'Accounts' }),
       ...(state.demo ? [row('Demo inboxes', 'Made-up mail', el('button', { className: 'plain', textContent: 'Leave demo', onclick: quiet(() => call('demo', false)) }))]
         : [...state.accounts.map(a => row(a, 'Signed in with Google', el('button', { className: 'plain', textContent: 'Disconnect', onclick: quiet(() => call('disconnect', a)) }))), button(state.accounts.length ? 'Connect another' : 'Connect Gmail', connect, 'plain')]),
-      el('h3', { textContent: 'Credits' }), el('p', { textContent: 'Created by Keshav Rathi.' }),
+      el('h3', { textContent: 'Credits' }), el('p', { textContent: 'Created by Keshav Rathi.' }), button('Privacy policy', quiet(() => call('privacy')), 'plain'),
       el('p', { className: 'version', textContent: `Mailstorm ${state.version}` })));
   root.querySelector('.scroll').scrollTop = keep;
 }

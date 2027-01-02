@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import net from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
 import { Gmail } from '../main/gmail.js';
@@ -67,6 +68,20 @@ test('sign-in rejects a wrong state and completes with the right one', async t =
   await realFetch(`${back}/?state=${url.searchParams.get('state')}&code=c`);
   assert.equal((await s.result).refresh, 'R');
   assert.ok(calls[0].body.get('code_verifier'));
+});
+
+test('a malformed request during sign-in does not crash the app', async t => {
+  mock(t, () => reply({}));
+  let url;
+  const s = signIn({ id: 'i', secret: 's' }, u => { url = new URL(u); });
+  s.result.catch(() => {});
+  while (!url) await new Promise(r => setTimeout(r, 5));
+  const answer = await new Promise((ok, no) => {
+    const c = net.connect(new URL(url.searchParams.get('redirect_uri')).port, '127.0.0.1', () => c.write('GET // HTTP/1.1\r\nHost: x\r\n\r\n'));
+    c.once('data', d => { c.destroy(); ok(String(d)); }).on('error', no);
+  });
+  assert.match(answer, /^HTTP\/1.1 404/);
+  s.cancel();
 });
 
 test('store survives a restart and sets an unreadable file aside', () => {

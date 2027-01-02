@@ -10,8 +10,9 @@ export function signIn(client, open, timeout = 5 * 60000) {
   let cancel;
   const result = new Promise((resolve, reject) => {
     const server = http.createServer(async (req, res) => {
-      const url = new URL(req.url, 'http://127.0.0.1');
-      if (url.pathname !== '/' || url.searchParams.get('state') !== state) return res.writeHead(404).end();
+      // Any program on this PC can knock here, so an unreadable address must not crash the app.
+      const url = URL.parse(req.url, 'http://127.0.0.1');
+      if (url?.pathname !== '/' || url.searchParams.get('state') !== state) return res.writeHead(404).end();
       const page = t => res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', connection: 'close' })
         .end(`<!doctype html><title>Mailstorm</title><body style="background:#1238e8;color:#fff;font:24px system-ui;display:grid;place-items:center;height:90vh"><p>${t}</p>`);
       const code = url.searchParams.get('code');

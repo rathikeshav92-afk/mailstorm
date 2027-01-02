@@ -7,6 +7,7 @@ import { AuthError, parseClientFile } from './oauth.js';
 import { FakeMail, demoMessages } from './demo.js';
 
 const GUIDE = 'https://console.cloud.google.com/apis/library/gmail.googleapis.com';
+const PRIVACY = 'https://rathikeshav92-afk.github.io/mailstorm/privacy.html';
 export const blank = () => ({ client: null, accounts: [], active: null, tags: [], settings: defaultSettings(), lastAuto: 0, reviewed: false });
 export const newAccount = (email, tokens) => ({ email, tokens, cache: {}, keepIds: [], history: [], reviewed: false, lastAuto: 0 });
 
@@ -202,6 +203,7 @@ export function createCore(store, host) {
       d.tags = d.tags.filter(t => t.name !== name); plans = new Map(); save(); pushState();
     },
     guide: () => host.open(GUIDE),
+    privacy: () => host.open(PRIVACY),
   };
 
   return {

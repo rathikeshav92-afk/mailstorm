@@ -10,7 +10,9 @@ const icon = nativeImage.createFromPath(path.join(root, 'assets/icon.png'));
 let win, tray, store, core, signin = null, awake = null, quitting = false;
 
 if (process.env.MAILSTORM_DATA) app.setPath('userData', process.env.MAILSTORM_DATA);
-if (!app.requestSingleInstanceLock()) app.quit();
+// The installed app must not open a debugging door through which another program could read mail or sign-ins.
+if (app.isPackaged && ['remote-debugging-port', 'remote-debugging-pipe'].some(s => app.commandLine.hasSwitch(s))) app.exit(1);
+else if (!app.requestSingleInstanceLock()) app.quit();
 else {
   app.on('second-instance', show);
   app.on('before-quit', () => { quitting = true; });

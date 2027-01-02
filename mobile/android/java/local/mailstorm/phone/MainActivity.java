@@ -90,7 +90,7 @@ public class MainActivity extends Activity {
     @JavascriptInterface public void awake(boolean on) { runOnUiThread(() -> { if (on) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); }); }
 
     @JavascriptInterface public void open(String url) {
-      if (!url.startsWith("https://accounts.google.com/") && !url.startsWith("https://console.cloud.google.com/")) return;
+      if (!url.startsWith("https://accounts.google.com/") && !url.startsWith("https://console.cloud.google.com/") && !url.startsWith("https://rathikeshav92-afk.github.io/mailstorm/")) return;
       runOnUiThread(() -> { try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); } catch (ActivityNotFoundException e) { closeServer(); } });
     }
 
