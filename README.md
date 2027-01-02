@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/icon.png" width="96" alt="Mailstorm icon"></p>
 <h1 align="center">Mailstorm</h1>
-<p align="center"><b>Calm the storm in your inbox.</b><br>Sorts your Gmail and moves clutter to Trash every day, on Windows and Android.<br>Created by <b>Keshav Rathi</b>.</p>
+<p align="center"><b>Calm the storm in your inbox.</b><br>A free Gmail cleaner for Windows and Android. It sorts your inbox and moves clutter to Trash every day.<br>Created by <b>Keshav Rathi</b>.</p>
 
 <p align="center">
   <a href="https://github.com/rathikeshav92-afk/mailstorm/releases/latest/download/Mailstorm.exe"><b>Download for Windows</b></a> ·
